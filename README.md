@@ -59,3 +59,113 @@ install.sh  一键部署脚本
 - 后台密码是哈希保存的，服务器上不含明文
 - 上传的图片和视频在 `site/assets/img/uploads/`
 - 换机器时把仓库拉下来跑一遍 `install.sh` 即可，内容跟着 `data/` 一起走
+
+---
+
+## 十、手动安装依赖（脚本里也是这些）
+
+如果你想自己一步步来，而不是跑 `install.sh`，依赖就这三样：
+
+```bash
+# 1. 更新软件源
+apt-get update
+
+# 2. 装 nginx（网站服务器）、Python 的 Flask（后台程序）、certbot（HTTPS 证书）
+DEBIAN_FRONTEND=noninteractive apt-get install -y nginx python3-flask certbot python3-certbot-nginx
+```
+
+装完检查一下：
+
+```bash
+nginx -v                       # 应该输出 nginx version: nginx/1.2x.x
+python3 -c "import flask; print(flask.__name__)"   # 输出 flask
+certbot --version              # 输出 certbot 2.x
+```
+
+三样东西分别干什么：
+
+| 软件 | 作用 | 装在哪 |
+|---|---|---|
+| **nginx** | 对外提供网站，处理 HTTPS、缓存、把 /admin 转发给后台 | `/usr/sbin/nginx` |
+| **python3-flask** | 后台程序（登录、发布、上传、留言） | 系统 Python |
+| **certbot** | 自动申请和续期免费 HTTPS 证书 | `/usr/bin/certbot` |
+
+装完依赖后，继续用脚本部署（第四步），或者按下一节手动布置。
+
+---
+
+## 十一、手动布置（不用一键脚本）
+
+依赖装好后，一步一步来：
+
+**1. 建目录、放文件**
+
+```bash
+mkdir -p /var/www/shaozhemin /opt/shaozhemin-admin /var/lib/shaozhemin/drafts
+cp -r /srv/site/site/* /var/www/shaozhemin/
+cp -r /srv/site/admin/* /opt/shaozhemin-admin/
+echo '{}' > /var/lib/shaozhemin/comments.json
+chown -R root:root /var/www/shaozhemin /opt/shaozhemin-admin
+find /var/www/shaozhemin -type f -exec chmod 644 {} \;
+find /var/www/shaozhemin -type d -exec chmod 755 {} \;
+```
+
+**2. 生成后台账号**
+
+```bash
+python3 - <<'PY'
+import json, secrets
+from werkzeug.security import generate_password_hash
+cfg = {"username": "你的账号", "password_hash": generate_password_hash("你的密码"), "secret_key": secrets.token_hex(32)}
+open("/etc/shaozhemin-admin.json", "w").write(json.dumps(cfg))
+PY
+chmod 600 /etc/shaozhemin-admin.json
+```
+
+**3. 注册后台服务**（内容同仓库里 `install.sh` 的 systemd 段）
+
+```bash
+cat > /etc/systemd/system/shaozhemin-admin.service <<'UNIT'
+[Unit]
+Description=Shaozhemin site admin
+After=network.target
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/shaozhemin-admin/app.py
+Environment=PORT=8787
+Environment=ADMIN_CONFIG=/etc/shaozhemin-admin.json
+Restart=always
+RestartSec=2
+User=root
+ReadWritePaths=/var/lib/shaozhemin /var/www/shaozhemin /etc
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl daemon-reload
+systemctl enable --now shaozhemin-admin
+systemctl is-active shaozhemin-admin     # active 就是成功
+```
+
+**4. 配 nginx**（完整配置在 `install.sh` 里，可以直接复制那段 `server { ... }`）
+
+```bash
+nano /etc/nginx/sites-available/shaozhemin.conf   # 粘贴配置，把域名换成你的
+ln -sf /etc/nginx/sites-available/shaozhemin.conf /etc/nginx/sites-enabled/
+rm -f /etc/nginx/sites-enabled/default
+nginx -t && systemctl reload nginx
+```
+
+**5. 申请证书**
+
+```bash
+certbot --nginx -d 你的域名 -d www.你的域名 --agree-tos -m 你的邮箱 --redirect
+```
+
+**6. 验证**
+
+```bash
+curl -I https://你的域名              # 200
+curl -I https://你的域名/admin/login  # 200
+```
+
+手动布置和脚本布置结果完全一样，只是脚本一次做完、不会漏步骤。
