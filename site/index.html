@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>邵哲敏</title>
+<meta name="description" content="邵哲敏的个人网站：拿着相机走世界，打开数字新世界。">
+<meta name="theme-color" content="#08090b">
+<meta name="color-scheme" content="dark">
+<script>document.documentElement.classList.remove('no-js');</script>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180.png">
+<link rel="stylesheet" href="assets/style.css?v=20261208d">
+</head>
+<body>
+
+<div class="bg" id="bg" aria-hidden="true">
+  <div class="bg__photo-wrap" id="bgPhoto"><div class="bg__photo"></div></div>
+  <div class="bg__scrim"></div>
+  <div class="bg__dim" id="bgDim"></div>
+  <div class="grain"></div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__row">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <img class="brand__mark" src="assets/img/logo-64.png" srcset="assets/img/logo-128.png 2x" width="28" height="28" alt="">
+      <b>邵哲敏</b>
+    </a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="#work">项目</a>
+      <a href="#contact">联系</a>
+      <a href="/admin/login" rel="nofollow">登录</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu">
+  <a href="#work"><span>01</span>项目</a>
+  <a href="#contact"><span>02</span>联系</a>
+</div>
+
+<main id="top">
+
+  <section class="hero" id="hero">
+    <div class="wrap hero__inner">
+    <div class="hero__main" id="heroMain">
+      <h1>
+        <span class="ln" style="--d:.1s"><span id="heroLine1">拿着相机走世界</span></span>
+        <span class="ln ln--sub" style="--d:.22s"><span><span class="grad" id="heroLine2">打开数字新世界</span></span></span>
+      </h1>
+      <p class="hero__lede" id="heroLede" data-reveal style="--d:.4s">「书里有一个世界」「翻一页，就是另一个世界」</p>
+      <a class="hero__link" href="#work" data-reveal style="--d:.52s"><span id="heroCtaText">查看网站</span> <span>↓</span></a>
+    </div>
+
+    <div class="hero__foot" id="heroFoot" data-reveal style="--d:.66s">新疆 · 赛里木湖</div>
+    </div>
+  </section>
+
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="sec__label" data-reveal><i></i>项目</div>
+
+      <div class="list" id="workList">
+        <a class="row" href="gallery.html" data-reveal>
+          <span class="row__no">01</span>
+          <span class="row__title">图库</span>
+          <span class="row__meta">摄影作品</span>
+          <span class="row__year">128 张</span>
+          <span class="row__arrow">↗</span>
+        </a>
+        <a class="row" href="articles.html" data-reveal style="--d:.08s">
+          <span class="row__no">02</span>
+          <span class="row__title">文章</span>
+          <span class="row__meta">长文与笔记</span>
+          <span class="row__year">24 篇</span>
+          <span class="row__arrow">↗</span>
+        </a>
+        <a class="row" href="journal.html" data-reveal style="--d:.16s">
+          <span class="row__no">03</span>
+          <span class="row__title">日志</span>
+          <span class="row__meta">日常记录</span>
+          <span class="row__year">36 篇</span>
+          <span class="row__arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="closing">
+  <section class="contact" id="contact">
+    <canvas class="contact__particles" id="contactParticles" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>联系</p>
+      <h2 data-lines id="contactTitle">
+        <span class="ln"><span>一起，做点<span class="grad">有重量的事</span>。</span></span>
+      </h2>
+      <a class="contact__mail" id="contactMail" href="mailto:shaozhemin@axaj.org" data-reveal style="--d:.25s">
+        shaozhemin@axaj.org <span class="ar">↗</span>
+      </a>
+      <div class="contact__social" id="contactSocial" data-reveal style="--d:.35s">
+        <a href="https://space.bilibili.com/14123045?spm_id_from=333.1007.0.0" target="_blank" rel="noopener">B站</a>
+        <a href="https://github.com/ShaoZhemin" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://mp.weixin.qq.com/s/QzWyLu7QpwlSP-3TXcrjBw?scene=1&amp;click_id=881121471" target="_blank" rel="noopener">公众号</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="fl"><img class="fmark" src="assets/img/logo-64.png" srcset="assets/img/logo-128.png 2x" width="16" height="16" alt=""><span id="footLeft">© 2026 邵哲敏</span></div>
+      <div><span id="footRight">设计与开发 · 邵哲敏</span></div>
+    </div>
+  </footer>
+  </div>
+
+</main>
+
+<script src="assets/site-data.js?v=20261208c"></script>
+<script src="assets/particles.js?v=20261208c"></script>
+<script src="assets/app.js?v=20261208"></script>
+</body>
+</html>

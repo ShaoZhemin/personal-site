@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · 网站后台</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<style>
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{margin:0;background:#08090b;color:#f2f4f7;overflow:hidden;
+    font-family:-apple-system,"SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  .bg{position:fixed;inset:0;background:url("/assets/img/bg-lake.jpg") center 40%/cover no-repeat;
+    filter:brightness(.5) saturate(.9);transform:scale(1.04);}
+  .scrim{position:fixed;inset:0;background:
+    radial-gradient(120% 90% at 50% 40%,rgba(8,9,11,.35),rgba(8,9,11,.9) 70%),
+    linear-gradient(180deg,rgba(8,9,11,.85),rgba(8,9,11,.55));}
+  .grain{position:fixed;inset:0;opacity:.05;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+  .top{position:fixed;top:0;left:0;right:0;height:72px;display:flex;align-items:center;
+    justify-content:space-between;padding:0 34px;z-index:3;}
+  .brand{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(242,244,247,.9);}
+  .brand img{width:26px;height:26px;border-radius:8px;display:block;}
+  .top a{font-size:11px;letter-spacing:.18em;color:rgba(242,244,247,.45);text-transform:uppercase;}
+  .top a:hover{color:rgba(242,244,247,.85);}
+
+  .wrap{position:relative;z-index:2;min-height:100%;display:flex;align-items:center;justify-content:center;padding:90px 24px 60px;}
+  .card{width:100%;max-width:392px;background:rgba(13,14,18,.72);border:1px solid rgba(255,255,255,.09);
+    border-radius:16px;padding:34px 34px 26px;backdrop-filter:blur(22px) saturate(1.1);
+    box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);}
+  .card .eyebrow{font-size:10px;letter-spacing:.26em;color:rgba(242,244,247,.4);text-transform:uppercase;}
+  .card h1{margin:12px 0 6px;font-size:26px;font-weight:600;letter-spacing:-.01em;}
+  .card .sub{margin:0 0 26px;font-size:12.5px;line-height:1.8;color:rgba(242,244,247,.45);}
+
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:11px;letter-spacing:.1em;color:rgba(242,244,247,.45);margin-bottom:7px;}
+  .field .box{display:flex;align-items:center;height:44px;border:1px solid rgba(255,255,255,.12);
+    border-radius:9px;background:rgba(255,255,255,.04);padding:0 13px;gap:10px;transition:.25s;}
+  .field .box:focus-within{border-color:rgba(139,123,255,.7);background:rgba(255,255,255,.06);
+    box-shadow:0 0 0 3px rgba(139,123,255,.12);}
+  .field .box svg{width:14px;height:14px;stroke:rgba(242,244,247,.4);fill:none;stroke-width:1.8;flex:none;}
+  .field input{flex:1;background:transparent;border:0;outline:0;color:#f2f4f7;font-size:13.5px;font-family:inherit;}
+  .field input::placeholder{color:rgba(242,244,247,.28);}
+
+  .opts{display:flex;align-items:center;justify-content:space-between;margin:18px 0 22px;font-size:11.5px;color:rgba(242,244,247,.45);}
+  .opts label{display:flex;align-items:center;gap:7px;cursor:pointer;}
+  .opts input{accent-color:#8b7bff;width:13px;height:13px;}
+  .opts a{color:rgba(242,244,247,.45);}
+  .opts a:hover{color:rgba(242,244,247,.8);}
+
+  .submit{width:100%;height:46px;border:0;border-radius:9px;cursor:pointer;
+    background:linear-gradient(100deg,#8b7bff,#5f7dff 55%,#4fe3d2 130%);
+    color:#fff;font-size:13.5px;font-weight:500;font-family:inherit;
+    box-shadow:0 10px 26px rgba(95,125,255,.28);transition:.25s;}
+  .submit:hover{filter:brightness(1.07);}
+  .submit:disabled{opacity:.6;cursor:default;}
+
+  .card .back{display:block;text-align:center;margin-top:20px;font-size:11.5px;color:rgba(242,244,247,.35);}
+  .card .back:hover{color:rgba(242,244,247,.7);}
+  .foot{position:fixed;bottom:26px;left:0;right:0;text-align:center;font-size:10px;
+    letter-spacing:.2em;color:rgba(242,244,247,.22);text-transform:uppercase;z-index:2;}
+  .err{display:none;margin:0 0 16px;padding:9px 12px;border-radius:7px;font-size:12px;
+    color:#ffb4b4;background:rgba(255,90,90,.1);border:1px solid rgba(255,90,90,.22);}
+  .err.show{display:block;}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="scrim"></div>
+<div class="grain"></div>
+
+<div class="top">
+  <a class="brand" href="/"><img src="/assets/img/logo-64.png" alt="">邵哲敏</a>
+  <a href="/">返回网站</a>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <div class="eyebrow">Admin / 2026</div>
+    <h1>网站后台</h1>
+    <p class="sub">输入账号密码，管理首屏、图库和文章。</p>
+
+    <div class="err" id="err">账号或密码不对，请再试一次。</div>
+
+    <form id="form" autocomplete="on">
+      <div class="field">
+        <label for="u">账号</label>
+        <div class="box">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.9 3.1-6.2 7-6.2s7 2.3 7 6.2"/></svg>
+          <input id="u" name="username" type="text" autocomplete="username" autocapitalize="off" spellcheck="false">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="p">密码</label>
+        <div class="box">
+          <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 118 0v3"/></svg>
+          <input id="p" name="password" type="password" autocomplete="current-password">
+        </div>
+      </div>
+
+      <div class="opts">
+        <label><input type="checkbox" checked> 记住这台设备</label>
+        <a href="mailto:shaozhemin@axaj.org?subject=重置后台密码">忘记密码？</a>
+      </div>
+
+      <button class="submit" type="submit" id="btn">进入后台</button>
+    </form>
+
+    <a class="back" href="/">← 返回网站</a>
+  </div>
+</div>
+
+<div class="foot">Shaozhemin.com · Private</div>
+
+<script>
+  const form = document.getElementById('form');
+  const err = document.getElementById('err');
+  const btn = document.getElementById('btn');
+  document.getElementById('u').focus();
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.classList.remove('show');
+    btn.disabled = true;
+    btn.textContent = '验证中…';
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: form.username.value.trim(),
+          password: form.password.value
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        location.href = '/admin/';
+        return;
+      }
+      err.textContent = data.error || '登录失败，请稍后再试';
+      err.classList.add('show');
+    } catch (e2) {
+      err.textContent = '网络错误，请检查连接';
+      err.classList.add('show');
+    }
+    btn.disabled = false;
+    btn.textContent = '进入后台';
+  });
+</script>
+</body>
+</html>

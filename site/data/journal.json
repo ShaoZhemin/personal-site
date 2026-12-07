@@ -1,0 +1,635 @@
+{
+  "projects": [
+    {
+      "id": "imgsrch",
+      "name": "图像搜索助手",
+      "desc": "用一句话，在本地照片里找到你想要的那一张。",
+      "tags": [
+        "Agent",
+        "图像理解",
+        "RAG",
+        "桌面端"
+      ],
+      "versions": [
+        {
+          "v": "v0.4.0",
+          "short": "v0.4",
+          "date": "2026-11-20",
+          "state": "已发布",
+          "stateType": "ok",
+          "model": "DeepSeek-V4 · 多模态",
+          "place": "本地优先",
+          "summary": "用一句话，在本地照片里找到你想要的那一张。v0.4 把图像理解换成了多模态模型，新增了「相似图片」和完全离线的本地索引模式。",
+          "sections": [
+            {
+              "id": "changes",
+              "title": "这次更新了什么",
+              "blocks": [
+                {
+                  "t": "list",
+                  "items": [
+                    {
+                      "label": "新增",
+                      "cls": "new",
+                      "text": "支持用自然语言检索本地照片库，中文、英文都可以。"
+                    },
+                    {
+                      "label": "新增",
+                      "cls": "new",
+                      "text": "「相似图片」入口：选中一张照片，就能扩展搜索同一天、同一地点的画面。"
+                    },
+                    {
+                      "label": "优化",
+                      "cls": "imp",
+                      "text": "索引速度提升约 2.4 倍，一万张照片约 40 秒完成。"
+                    },
+                    {
+                      "label": "优化",
+                      "cls": "imp",
+                      "text": "检索结果支持按时间、地点排序。"
+                    },
+                    {
+                      "label": "修复",
+                      "cls": "fix",
+                      "text": "HEIC 文件读取失败的问题。"
+                    },
+                    {
+                      "label": "已知",
+                      "cls": "brk",
+                      "text": "Windows 下路径包含空格时会失败，下个版本修复。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "install",
+              "title": "安装",
+              "blocks": [
+                {
+                  "t": "code",
+                  "lang": "bash",
+                  "html": "<span class=\"c-com\"># 安装 CLI</span>\npip install imgsrch\n\n<span class=\"c-com\"># 建立本地索引（照片不出本机）</span>\nimgsrch index ~/Pictures --local"
+                }
+              ]
+            },
+            {
+              "id": "search",
+              "title": "用一句话搜索",
+              "blocks": [
+                {
+                  "t": "code",
+                  "lang": "python",
+                  "html": "<span class=\"c-key\">from</span> imgsrch <span class=\"c-key\">import</span> Index\n\nidx = <span class=\"c-fn\">Index</span>(<span class=\"c-str\">\"~/Pictures\"</span>)\nresults = idx.<span class=\"c-fn\">search</span>(<span class=\"c-str\">\"傍晚的湖边，有雪山\"</span>)\n\n<span class=\"c-key\">for</span> r <span class=\"c-key\">in</span> results[:<span class=\"c-str\">5</span>]:\n    <span class=\"c-fn\">print</span>(r.path, r.score)"
+                }
+              ]
+            },
+            {
+              "id": "compare",
+              "title": "能力对比",
+              "blocks": [
+                {
+                  "t": "table",
+                  "head": [
+                    "能力",
+                    "v0.3",
+                    "v0.4"
+                  ],
+                  "rows": [
+                    [
+                      "中文自然语言检索",
+                      "✓",
+                      "✓"
+                    ],
+                    [
+                      "相似图片扩展",
+                      "—",
+                      "✓"
+                    ],
+                    [
+                      "完全离线索引",
+                      "—",
+                      "✓"
+                    ],
+                    [
+                      "按地点排序",
+                      "—",
+                      "✓"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "next",
+              "title": "下一步",
+              "blocks": [
+                {
+                  "t": "p",
+                  "text": "v0.5 计划加入视频封面帧提取，以及和「照片自动打标」共用一套标签体系。有问题可以在 GitHub 提 issue。"
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "b": "在线 Demo ↗",
+              "s": "上传 20 张照片试用",
+              "href": "#"
+            },
+            {
+              "b": "GitHub ↗",
+              "s": "源码与更新记录",
+              "href": "#"
+            },
+            {
+              "b": "使用文档 ↗",
+              "s": "参数与常见问题",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "v": "v0.3.0",
+          "short": "v0.3",
+          "date": "2026-10-15",
+          "state": "已发布",
+          "stateType": "ok",
+          "model": "DeepSeek-V4 · 文本",
+          "place": "本地优先",
+          "summary": "中文检索上线。这一版把关键词匹配换成了向量检索，第一次能「描述着找」。",
+          "sections": [
+            {
+              "id": "changes",
+              "title": "这次更新了什么",
+              "blocks": [
+                {
+                  "t": "list",
+                  "items": [
+                    {
+                      "label": "新增",
+                      "cls": "new",
+                      "text": "支持中文自然语言检索。"
+                    },
+                    {
+                      "label": "优化",
+                      "cls": "imp",
+                      "text": "索引速度提升 1.8 倍。"
+                    },
+                    {
+                      "label": "修复",
+                      "cls": "fix",
+                      "text": "部分中文文件名显示乱码。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "limit",
+              "title": "已知限制",
+              "blocks": [
+                {
+                  "t": "p",
+                  "text": "这一版还不支持相似图片，也做不到完全离线——向量化要调用一次在线接口。"
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "b": "GitHub ↗",
+              "s": "源码",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "v": "v0.2.0",
+          "short": "v0.2",
+          "date": "2026-09-22",
+          "state": "已发布",
+          "stateType": "ok",
+          "model": "DeepSeek-V4 · 文本",
+          "place": "本地运行",
+          "summary": "第一个能用的版本：本地建索引，按关键词搜索。",
+          "sections": [
+            {
+              "id": "changes",
+              "title": "包含什么",
+              "blocks": [
+                {
+                  "t": "list",
+                  "items": [
+                    {
+                      "label": "新增",
+                      "cls": "new",
+                      "text": "本地建立照片索引。"
+                    },
+                    {
+                      "label": "新增",
+                      "cls": "new",
+                      "text": "关键词搜索与结果预览。"
+                    },
+                    {
+                      "label": "已知",
+                      "cls": "brk",
+                      "text": "只支持英文关键词，中文还不行。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "start",
+              "title": "运行",
+              "blocks": [
+                {
+                  "t": "code",
+                  "lang": "bash",
+                  "html": "pip install imgsrch==0.2.0\nimgsrch index ~/Pictures\nimgsrch search <span class=\"c-str\">\"lake\"</span>"
+                }
+              ]
+            }
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "prompt-debug",
+      "name": "提示词调试台",
+      "desc": "同一段提示词，同时看几个模型的输出，带批量测试和评分表。",
+      "tags": [
+        "工具",
+        "Prompt",
+        "评测"
+      ],
+      "versions": [
+        {
+          "v": "v1.2.0",
+          "short": "v1.2",
+          "date": "2026-11-08",
+          "state": "已发布",
+          "stateType": "ok",
+          "model": "DeepSeek-V4 · 文本",
+          "place": "网页端",
+          "summary": "同一段提示词，同时看三个模型的输出。v1.2 加了批量对比和评分表，调提示词不用再来回复制。",
+          "sections": [
+            {
+              "id": "changes",
+              "title": "这次更新了什么",
+              "blocks": [
+                {
+                  "t": "list",
+                  "items": [
+                    {
+                      "label": "新增",
+                      "cls": "new",
+                      "text": "并排对比：最多四个模型同时跑同一段输入。"
+                    },
+                    {
+                      "label": "新增",
+                      "cls": "new",
+                      "text": "批量跑 20 条测试用例，自动生成通过率。"
+                    },
+                    {
+                      "label": "优化",
+                      "cls": "imp",
+                      "text": "历史记录支持搜索和打标签。"
+                    },
+                    {
+                      "label": "修复",
+                      "cls": "fix",
+                      "text": "长文本换行后滚动位置错乱。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "usage",
+              "title": "怎么用",
+              "blocks": [
+                {
+                  "t": "p",
+                  "text": "在左侧写好提示词，右侧勾选要对比的模型，点「运行」。跑完会生成一张表格，逐条标出差异和耗时。"
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "b": "打开调试台 ↗",
+              "s": "浏览器直接用",
+              "href": "#"
+            },
+            {
+              "b": "GitHub ↗",
+              "s": "源码",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "v": "v1.1.0",
+          "short": "v1.1",
+          "date": "2026-10-02",
+          "state": "已发布",
+          "stateType": "ok",
+          "model": "DeepSeek-V4 · 文本",
+          "place": "网页端",
+          "summary": "加入历史记录，跑过的提示词不用再重写。",
+          "sections": [
+            {
+              "id": "changes",
+              "title": "这次更新了什么",
+              "blocks": [
+                {
+                  "t": "list",
+                  "items": [
+                    {
+                      "label": "新增",
+                      "cls": "new",
+                      "text": "提示词历史记录，可一键回填。"
+                    },
+                    {
+                      "label": "优化",
+                      "cls": "imp",
+                      "text": "输入框支持多行与快捷缩进。"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "b": "打开调试台 ↗",
+              "s": "浏览器直接用",
+              "href": "#"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag",
+      "name": "文档问答 RAG",
+      "desc": "把一堆 PDF 丢进去，问它问题，答案带原文出处。",
+      "tags": [
+        "RAG",
+        "检索",
+        "PDF"
+      ],
+      "versions": [
+        {
+          "v": "v0.3.0",
+          "short": "v0.3",
+          "date": "2026-10-24",
+          "state": "已发布",
+          "stateType": "ok",
+          "model": "DeepSeek-V4 · Embedding",
+          "place": "本地部署",
+          "summary": "把一堆 PDF 丢进去，问它问题，答案带原文出处。v0.3 重做了切分策略，长文档的回答准确率明显提升。",
+          "sections": [
+            {
+              "id": "changes",
+              "title": "这次更新了什么",
+              "blocks": [
+                {
+                  "t": "list",
+                  "items": [
+                    {
+                      "label": "新增",
+                      "cls": "new",
+                      "text": "按标题层级切分，保留章节上下文。"
+                    },
+                    {
+                      "label": "新增",
+                      "cls": "new",
+                      "text": "答案里可以点回原文页码。"
+                    },
+                    {
+                      "label": "优化",
+                      "cls": "imp",
+                      "text": "长文档召回率提升约 18%。"
+                    },
+                    {
+                      "label": "修复",
+                      "cls": "fix",
+                      "text": "扫描版 PDF 无法识别的问题。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "start",
+              "title": "快速开始",
+              "blocks": [
+                {
+                  "t": "code",
+                  "lang": "bash",
+                  "html": "git clone https://github.com/shaozhemin/rag-doc\ncd rag-doc\n\n<span class=\"c-com\"># 导入文档</span>\npython ingest.py --dir ./papers\n\n<span class=\"c-com\"># 开始问答</span>\npython ask.py"
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "b": "GitHub ↗",
+              "s": "源码与示例",
+              "href": "#"
+            },
+            {
+              "b": "使用文档 ↗",
+              "s": "切分与参数",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "v": "v0.2.0",
+          "short": "v0.2",
+          "date": "2026-09-30",
+          "state": "已发布",
+          "stateType": "ok",
+          "model": "DeepSeek-V4 · Embedding",
+          "place": "本地部署",
+          "summary": "支持 PDF 导入，回答开始给出处页码。",
+          "sections": [
+            {
+              "id": "changes",
+              "title": "这次更新了什么",
+              "blocks": [
+                {
+                  "t": "list",
+                  "items": [
+                    {
+                      "label": "新增",
+                      "cls": "new",
+                      "text": "PDF 批量导入与目录识别。"
+                    },
+                    {
+                      "label": "新增",
+                      "cls": "new",
+                      "text": "回答附带引用页码。"
+                    },
+                    {
+                      "label": "已知",
+                      "cls": "brk",
+                      "text": "扫描件仍然读不出来。"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "b": "GitHub ↗",
+              "s": "源码",
+              "href": "#"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tagger",
+      "name": "照片自动打标",
+      "desc": "给相册里的照片自动写标签：地点、天气、主体、情绪。",
+      "tags": [
+        "实验",
+        "视觉",
+        "Mac"
+      ],
+      "versions": [
+        {
+          "v": "v0.2.0",
+          "short": "v0.2",
+          "date": "2026-10-09",
+          "state": "内测",
+          "stateType": "beta",
+          "model": "DeepSeek-V4 · 视觉",
+          "place": "本地运行",
+          "summary": "给相册里的照片自动写标签：地点、天气、主体、情绪。还在内测，准确率大概七成，先给自己用。",
+          "sections": [
+            {
+              "id": "changes",
+              "title": "这一版有什么",
+              "blocks": [
+                {
+                  "t": "list",
+                  "items": [
+                    {
+                      "label": "新增",
+                      "cls": "new",
+                      "text": "一次处理整个文件夹，结果写进 EXIF 关键词。"
+                    },
+                    {
+                      "label": "新增",
+                      "cls": "new",
+                      "text": "支持自定义标签表，避免自由发挥。"
+                    },
+                    {
+                      "label": "已知",
+                      "cls": "brk",
+                      "text": "夜景和逆光照片容易把主体认错。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "note",
+              "title": "一点说明",
+              "blocks": [
+                {
+                  "t": "p",
+                  "text": "这个项目暂时不公开，等准确率稳定到八成再放出。想试用可以发邮件。"
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "b": "邮件申请试用",
+              "s": "shaozhemin@axaj.org",
+              "href": "mailto:shaozhemin@axaj.org"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agent",
+      "name": "第一个 Agent",
+      "desc": "只会做三件事：查天气、读网页、写文件。代码不到 200 行。",
+      "tags": [
+        "Agent",
+        "工具调用",
+        "起点"
+      ],
+      "versions": [
+        {
+          "v": "v0.1.0",
+          "short": "v0.1",
+          "date": "2026-09-18",
+          "state": "已发布",
+          "stateType": "ok",
+          "model": "DeepSeek-V4 · Tools",
+          "place": "命令行",
+          "summary": "一个只会做三件事的 Agent：查天气、读网页、写文件。代码不到 200 行，是我后面所有项目的起点。",
+          "sections": [
+            {
+              "id": "changes",
+              "title": "包含什么",
+              "blocks": [
+                {
+                  "t": "list",
+                  "items": [
+                    {
+                      "label": "新增",
+                      "cls": "new",
+                      "text": "三个工具：天气、网页抓取、文件读写。"
+                    },
+                    {
+                      "label": "新增",
+                      "cls": "new",
+                      "text": "失败重试与步数上限，避免无限循环。"
+                    },
+                    {
+                      "label": "说明",
+                      "cls": "imp",
+                      "text": "没有界面，纯命令行，适合当模板改。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "start",
+              "title": "运行",
+              "blocks": [
+                {
+                  "t": "code",
+                  "lang": "bash",
+                  "html": "export DEEPSEEK_API_KEY=sk-xxx\npython agent.py <span class=\"c-str\">\"帮我查一下明天杭州的天气，写成 note.md\"</span>"
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "b": "GitHub ↗",
+              "s": "200 行示例代码",
+              "href": "#"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

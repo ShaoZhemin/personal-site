@@ -1,0 +1,52 @@
+{
+  "hero": {
+    "line1": "拿着相机走世界",
+    "line2": "打开数字新世界",
+    "lede": "「书里有一个世界」「翻一页，就是另一个世界」",
+    "cta": "查看网站",
+    "location": "新疆 · 赛里木湖"
+  },
+  "projects": [
+    {
+      "title": "图库",
+      "meta": "摄影作品",
+      "count": "128 张",
+      "href": "gallery.html"
+    },
+    {
+      "title": "文章",
+      "meta": "长文与笔记",
+      "count": "24 篇",
+      "href": "articles.html"
+    },
+    {
+      "title": "日志",
+      "meta": "日常记录",
+      "count": "36 篇",
+      "href": "journal.html"
+    }
+  ],
+  "contact": {
+    "title": "一起，做点有重量的事。",
+    "accent": "有重量的事",
+    "email": "shaozhemin@axaj.org",
+    "links": [
+      {
+        "label": "B站",
+        "href": "https://space.bilibili.com/14123045?spm_id_from=333.1007.0.0"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/ShaoZhemin"
+      },
+      {
+        "label": "公众号",
+        "href": "https://mp.weixin.qq.com/s/QzWyLu7QpwlSP-3TXcrjBw?scene=1&click_id=881121471"
+      }
+    ]
+  },
+  "footer": {
+    "left": "© 2026 邵哲敏",
+    "right": "设计与开发 · 邵哲敏"
+  }
+}

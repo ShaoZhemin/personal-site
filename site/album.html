@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>相册 · 邵哲敏</title>
+<meta name="theme-color" content="#08090b">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180.png">
+<link rel="stylesheet" href="assets/gallery.css?v=20261208">
+</head>
+<body data-page="album">
+
+<div class="viewer">
+  <img class="photo" id="photo" src="assets/img/albums/p01.jpg" alt="">
+  <div class="scrim"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo-64.png" srcset="assets/img/logo-128.png 2x" alt="">
+      邵哲敏
+    </a>
+    <span class="album-name" id="albumName">图库</span>
+    <a class="back" href="gallery.html">← 图库</a>
+  </header>
+
+  <div class="v-label"><i></i><span id="albumPlace">新疆 · 赛里木湖</span></div>
+  <div class="hint">← → 切换 · Esc 返回</div>
+
+  <div class="v-hud">
+    <div class="v-cap">
+      <div class="count"><b id="cur">01</b> / <span id="total">06</span></div>
+      <h1 id="photoTitle">湖与山</h1>
+      <p id="photoMeta">新疆 · 赛里木湖 · 18:12</p>
+    </div>
+    <div class="v-right">
+      <div class="thumbs" id="thumbs"></div>
+      <div class="arrows">
+        <button type="button" id="prev" aria-label="上一张">←</button>
+        <button type="button" id="next" aria-label="下一张">→</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/gallery.js?v=20261208"></script>
+</body>
+</html>
