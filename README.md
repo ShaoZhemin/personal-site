@@ -169,3 +169,57 @@ curl -I https://你的域名/admin/login  # 200
 ```
 
 手动布置和脚本布置结果完全一样，只是脚本一次做完、不会漏步骤。
+
+---
+
+## 十二、没有 git 经验？从下载 ZIP 开始
+
+如果你不想用 git，也可以直接把项目下载下来，传到服务器。
+
+**第 1 步 · 下载**
+
+打开 https://github.com/ShaoZhemin/personal-site
+点绿色按钮 **Code → Download ZIP**，解压，得到一个文件夹（里面是 `site/`、`admin/`、`install.sh`）。
+
+**第 2 步 · 传到服务器**
+
+在**你自己电脑**的终端里执行（把 IP 换成你的服务器）：
+
+```bash
+cd ~/Downloads
+scp -r personal-site-main root@你的服务器IP:/srv/site
+```
+
+> 如果提示 `/srv/site` 不存在，先在服务器上建：`ssh root@IP "mkdir -p /srv"`
+
+传的过程会要密码，输入服务器密码（不显示是正常的）。
+
+**第 3 步 · 登录服务器安装**
+
+```bash
+ssh root@你的服务器IP
+cd /srv/site
+sudo DOMAIN=你的域名 EMAIL=你的邮箱 ADMIN_USER=后台账号 ADMIN_PASS='后台密码' bash install.sh
+```
+
+**第 4 步 · 验收**
+
+浏览器打开 `https://你的域名`，能看到首页就成功了。后台在 `https://你的域名/admin/`。
+
+> 提示：如果服务器上没有 `scp` 可用，也可以登录云厂商控制台，用「文件上传 / 远程命令」把文件夹传上去，效果一样。
+
+---
+
+## 十三、装之前自查清单
+
+照着对一遍，能省掉 90% 的报错：
+
+| 检查项 | 怎么确认 | 不对会怎样 |
+|---|---|---|
+| 系统是 Ubuntu 22.04/24.04 | `lsb_release -a` | 脚本跑不动 |
+| 域名已解析到服务器 | `ping 你的域名` 显示服务器 IP | 网站打不开、证书申请失败 |
+| 安全组开了 22/80/443 | 云控制台 → 安全组 | 网站打不开 |
+| 用 root 身份执行 | 命令行是 `root@...` | 权限不足，装不进去 |
+| 服务器能联网 | `curl -I https://baidu.com` | 装依赖失败 |
+
+全对之后跑 `install.sh`，一分钟左右装完。
